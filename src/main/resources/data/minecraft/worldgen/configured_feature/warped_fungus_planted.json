@@ -1,8 +1,8 @@
 {
-  "type": "soupworld:huge_fungus",
+  "type": "nether_extension:huge_fungus",
   "config": {
     "decor_state": {
-      "Name": "soupworld:twisted_shroomlight"
+      "Name": "nether_extension:twisted_shroomlight"
     },
     "hat_state": {
       "Name": "minecraft:warped_wart_block"

@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:basalt_deltas"
+  ],
+  "features": [
+    "nether_extension:basalt_fumarole",
+    "nether_extension:blackstone_fumarole"
+  ],
+  "step": "vegetal_decoration"
+}

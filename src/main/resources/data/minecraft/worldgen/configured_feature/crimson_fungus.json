@@ -1,5 +1,5 @@
 {
-  "type": "soupworld:huge_fungus",
+  "type": "nether_extension:huge_fungus",
   "config": {
     "decor_state": {
       "Name": "minecraft:shroomlight"

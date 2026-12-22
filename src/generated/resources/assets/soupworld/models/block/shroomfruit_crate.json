@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "soupworld:block/shroomfruit_crate_bottom",
-    "side": "soupworld:block/shroomfruit_crate_side",
-    "top": "soupworld:block/shroomfruit_crate_top"
-  }
-}

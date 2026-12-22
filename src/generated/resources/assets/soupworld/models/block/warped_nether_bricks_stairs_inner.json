@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "soupworld:block/warped_nether_bricks",
-    "side": "soupworld:block/warped_nether_bricks",
-    "top": "soupworld:block/warped_nether_bricks"
-  }
-}

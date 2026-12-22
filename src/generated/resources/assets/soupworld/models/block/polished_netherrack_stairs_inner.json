@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "soupworld:block/polished_netherrack",
-    "side": "soupworld:block/polished_netherrack",
-    "top": "soupworld:block/polished_netherrack"
-  }
-}

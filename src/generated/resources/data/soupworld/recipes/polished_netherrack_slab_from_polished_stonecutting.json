@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "count": 2,
-  "ingredient": {
-    "item": "soupworld:polished_netherrack"
-  },
-  "result": "soupworld:polished_netherrack_slab"
-}

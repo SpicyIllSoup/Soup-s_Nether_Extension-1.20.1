@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "count": 1,
-  "ingredient": {
-    "item": "soupworld:heated_ignite_tiles"
-  },
-  "result": "soupworld:heated_chiseled_ignite_tiles"
-}

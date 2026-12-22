@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "soupworld:block/charred_planks",
-    "side": "soupworld:block/charred_planks",
-    "top": "soupworld:block/charred_planks"
-  }
-}

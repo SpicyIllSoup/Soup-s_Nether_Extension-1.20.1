@@ -8,8 +8,8 @@ plugins {
 }
 
 mixin {
-    add sourceSets.main, "soupworld.refmap.json"
-    config "soupworld.mixins.json"
+    add sourceSets.main, "netherextension.refmap.json"
+    config "netherextension.mixins.json"
 }
 
 version = mod_version

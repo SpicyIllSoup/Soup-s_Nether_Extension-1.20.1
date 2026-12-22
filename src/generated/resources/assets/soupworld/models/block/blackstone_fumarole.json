@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "minecraft:block/blackstone",
-    "side": "minecraft:block/blackstone",
-    "top": "soupworld:block/blackstone_fumarole"
-  }
-}
