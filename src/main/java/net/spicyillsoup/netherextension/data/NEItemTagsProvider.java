@@ -47,5 +47,7 @@ public class NEItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.FENCE_GATES_WOODEN).add(NEBlocks.CHARRED_FENCE_GATE.get().asItem());
         tag(ItemTags.SIGNS).add(NEBlocks.CHARRED_SIGN.getFirst().get().asItem());
         tag(ItemTags.HANGING_SIGNS).add(NEBlocks.CHARRED_HANGING_SIGN.getFirst().get().asItem());
+
+        tag(ItemTags.SAPLINGS).add(NEBlocks.EVOL_FUNGUS.get().asItem());
     }
 }

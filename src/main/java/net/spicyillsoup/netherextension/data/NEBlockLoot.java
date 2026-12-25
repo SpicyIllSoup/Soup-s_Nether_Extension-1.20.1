@@ -36,7 +36,7 @@ public class NEBlockLoot extends BlockLootSubProvider {
     protected void generate() {
         add(NEBlocks.CRIMSON_NYLIUM_PATH.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.NETHERRACK));
         add(NEBlocks.WARPED_NYLIUM_PATH.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.NETHERRACK));
-        add(NEBlocks.UMBRAL_NYLIUM.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.NETHERRACK));
+        add(NEBlocks.EVOL_NYLIUM.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.NETHERRACK));
         add(NEBlocks.COBALT_NYLIUM.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.BLACKSTONE));
         add(NEBlocks.GLISTERING_NYLIUM.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.NETHERRACK));
         add(NEBlocks.ELDER_NYLIUM.get(), block -> createSingleItemTableWithSilkTouch(block, NEBlocks.LIVELY_NETHERRACK.get()));
@@ -51,18 +51,25 @@ public class NEBlockLoot extends BlockLootSubProvider {
         add((NEBlocks.CRIMSON_ROOT_THATCH_SLAB.get()), block -> createSlabItemTable(NEBlocks.CRIMSON_ROOT_THATCH_SLAB.get()));
         add((NEBlocks.WARPED_ROOT_THATCH_SLAB.get()), block -> createSlabItemTable(NEBlocks.WARPED_ROOT_THATCH_SLAB.get()));
         add((NEBlocks.CHARRED_SLAB.get()), block -> createSlabItemTable(NEBlocks.CHARRED_SLAB.get()));
+        add((NEBlocks.EVOL_SLAB.get()), block -> createSlabItemTable(NEBlocks.CHARRED_SLAB.get()));
         add((NEBlocks.PYRITE_SLAB.get()), block -> createSlabItemTable(NEBlocks.PYRITE_SLAB.get()));
         add((NEBlocks.PYRITE_ROOFING_SLAB.get()), block -> createSlabItemTable(NEBlocks.PYRITE_ROOFING_SLAB.get()));
 
-        add(NEBlocks.CHARRED_DOOR.get(), block -> createDoorTable(block));
+        add(NEBlocks.CHARRED_DOOR.get(), this::createDoorTable);
+        add(NEBlocks.EVOL_DOOR.get(), this::createDoorTable);
 
         LootItemCondition.Builder hasShears = MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.SHEARS));
+
+        dropWhenSilkTouch(NEBlocks.NETHERRACK_SPROUTS.get());
 
         add(NEBlocks.SHROOMSTEM.get(), block -> createSelfDropDispatchTable(block, hasShears,
                 LootItem.lootTableItem(NEItems.SHROOMFRUIT.get())
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))));
         add(NEBlocks.TWISTED_SHROOMSTEM.get(), block -> createSelfDropDispatchTable(block, hasShears,
                 LootItem.lootTableItem(NEItems.TWISTED_SHROOMFRUIT.get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))));
+        add(NEBlocks.INDIGO_SHROOMSTEM.get(), block -> createSelfDropDispatchTable(block, hasShears,
+                LootItem.lootTableItem(NEItems.INDIGO_SHROOMFRUIT.get())
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))));
 
         add(NEBlocks.WARPED_WART.get(), block -> {
@@ -92,7 +99,8 @@ public class NEBlockLoot extends BlockLootSubProvider {
                 NEBlocks.SHROOMSTEM.get(),
                 NEBlocks.WARPED_NYLIUM_PATH.get(),
                 NEBlocks.TWISTED_SHROOMSTEM.get(),
-                NEBlocks.UMBRAL_NYLIUM.get(),
+                NEBlocks.INDIGO_SHROOMSTEM.get(),
+                NEBlocks.EVOL_NYLIUM.get(),
                 NEBlocks.WORLD_CHEST.get(),
                 NEBlocks.ASHEN_NETHER_BRICKS_SLAB.get(),
                 NEBlocks.WARPED_NETHER_BRICKS_SLAB.get(),
@@ -101,6 +109,8 @@ public class NEBlockLoot extends BlockLootSubProvider {
                 NEBlocks.CRIMSON_ROOT_THATCH_SLAB.get(),
                 NEBlocks.CHARRED_SLAB.get(),
                 NEBlocks.CHARRED_DOOR.get(),
+                NEBlocks.EVOL_DOOR.get(),
+                NEBlocks.EVOL_SLAB.get(),
                 NEBlocks.CHARRED_SIGN.getSecond().get(),
                 NEBlocks.CHARRED_HANGING_SIGN.getSecond().get(),
                 NEBlocks.PYRITE_SLAB.get(),

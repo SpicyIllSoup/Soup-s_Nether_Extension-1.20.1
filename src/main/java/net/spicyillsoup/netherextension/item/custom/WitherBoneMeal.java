@@ -5,6 +5,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.Item;
@@ -19,6 +20,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.spicyillsoup.netherextension.NETags;
 
+import javax.annotation.Nullable;
+import java.util.ArrayList;
+import java.util.List;
+
 public class WitherBoneMeal extends Item {
     public WitherBoneMeal(Properties properties) {
         super(properties);
@@ -31,7 +36,19 @@ public class WitherBoneMeal extends Item {
         BlockState state = level.getBlockState(pos);
         ItemStack stack = context.getItemInHand();
 
-        // 1) Vegetación del Nether: crece con el polvo de wither
+        if (state.is(Blocks.NETHERRACK)) {
+            Block spread = pickNeighbourNylium(level, pos);
+            if (spread == null || !level.getBlockState(pos.above()).propagatesSkylightDown(level, pos)) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide) {
+                level.setBlock(pos, spread.defaultBlockState(), Block.UPDATE_ALL);
+                level.levelEvent(1505, pos, 0);
+                stack.shrink(1);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
         if (state.is(NETags.NETHER_VEGETATION)) {
             if (BoneMealItem.applyBonemeal(stack, level, pos, context.getPlayer())) {
                 if (!level.isClientSide) level.levelEvent(1505, pos, 0);
@@ -40,7 +57,6 @@ public class WitherBoneMeal extends Item {
             return InteractionResult.PASS;
         }
 
-        // 2) Césped y plantas: mueren
         if (state.is(Blocks.GRASS_BLOCK) || state.getBlock() instanceof BushBlock) {
             if (!level.isClientSide) {
                 wither(level, pos, state);
@@ -49,6 +65,18 @@ public class WitherBoneMeal extends Item {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;
+    }
+
+    @Nullable
+    private static Block pickNeighbourNylium(Level level, BlockPos pos) {
+        List<Block> found = new ArrayList<>();
+        for (BlockPos p : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
+            BlockState s = level.getBlockState(p);
+            if (s.is(BlockTags.NYLIUM) && !found.contains(s.getBlock())) {
+                found.add(s.getBlock());
+            }
+        }
+        return found.isEmpty() ? null : found.get(level.random.nextInt(found.size()));
     }
 
     private static void wither(Level level, BlockPos pos, BlockState state) {
@@ -66,7 +94,7 @@ public class WitherBoneMeal extends Item {
                     Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
         }
 
-        level.playSound(null, pos, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.BLOCKS, 0.4F, 1.4F);
+        level.playSound(null, pos, SoundEvents.BONE_MEAL_USE, SoundSource.BLOCKS, 0.4F, 1.4F);
         if (level instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
                     12, 0.3, 0.3, 0.3, 0.02);

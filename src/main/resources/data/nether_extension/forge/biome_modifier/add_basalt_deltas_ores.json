@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:basalt_deltas"
+  ],
+  "features": [
+    "nether_extension:boomstone_ore_large",
+    "nether_extension:boomstone_ore_small",
+    "nether_extension:raw_ignite_ore_large",
+    "nether_extension:raw_ignite_ore_small"
+  ],
+  "step": "underground_decoration"
+}

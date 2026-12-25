@@ -27,7 +27,7 @@ public class NEBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
                 NEBlocks.BOOMSTONE.get(),
                 NEBlocks.RAW_IGNITE.get(),
-                NEBlocks.UMBRAL_NYLIUM.get(),
+                NEBlocks.EVOL_NYLIUM.get(),
                 NEBlocks.CRIMSON_NYLIUM_PATH.get(),
                 NEBlocks.WARPED_NYLIUM_PATH.get(),
                 NEBlocks.GLOWING_OBSIDIAN.get(),
@@ -114,6 +114,13 @@ public class NEBlockTagsProvider extends BlockTagsProvider {
                 NEBlocks.CHISELED_POLISHED_LIVELY_NETHERRACK.get()
                 );
 
+        tag(BlockTags.SAPLINGS).add(NEBlocks.EVOL_FUNGUS.get());
+
+        tag(BlockTags.NYLIUM).add(
+                NEBlocks.EVOL_NYLIUM.get(),
+                NEBlocks.ELDER_NYLIUM.get(),
+                NEBlocks.VERDANT_NYLIUM.get());
+
         tag(BlockTags.FENCES).add(
                 NEBlocks.ASHEN_NETHER_BRICKS_FENCE.get(),
                 NEBlocks.CRIMSON_NETHER_BRICKS_FENCE.get(),
@@ -121,7 +128,8 @@ public class NEBlockTagsProvider extends BlockTagsProvider {
                 NEBlocks.LIVELY_NETHER_BRICKS_FENCE.get());
 
         tag(BlockTags.WOODEN_FENCES).add(
-                NEBlocks.CHARRED_FENCE.get());
+                NEBlocks.CHARRED_FENCE.get(),
+                NEBlocks.EVOL_FENCE.get());
 
         tag(BlockTags.FENCE_GATES).add(
                 NEBlocks.NETHER_BRICKS_FENCE_GATE.get(),
@@ -170,6 +178,7 @@ public class NEBlockTagsProvider extends BlockTagsProvider {
                 NEBlocks.TWISTED_SHROOMLIGHT.get(),
                 NEBlocks.TWISTED_SHROOMFRUIT_CRATE.get(),
                 NEBlocks.HOLLOW_TWISTED_SHROOMLIGHT.get(),
+                NEBlocks.INDIGO_SHROOMLIGHT.get(),
                 NEBlocks.HOLLOW_SHROOMLIGHT.get(),
                 NEBlocks.SHROOMFRUIT_CRATE.get(),
                 NEBlocks.CHARRED_PLANKS.get(),
@@ -181,7 +190,7 @@ public class NEBlockTagsProvider extends BlockTagsProvider {
                 NEBlocks.FLESH.get());
 
         tag(BlockTags.MINEABLE_WITH_HOE).add(
-                NEBlocks.UMBRAL_WART_BLOCK.get(),
+                NEBlocks.EVOL_WART_BLOCK.get(),
                 NEBlocks.GLISTERING_WART.get(),
                 NEBlocks.COBALT_WART.get(),
                 NEBlocks.CRIMSON_ROOT_THATCH.get(),
@@ -231,7 +240,11 @@ public class NEBlockTagsProvider extends BlockTagsProvider {
 
         tag(NETags.NETHER_VEGETATION).add(
                 Blocks.CRIMSON_NYLIUM, Blocks.WARPED_NYLIUM, Blocks.NETHERRACK,
-                Blocks.CRIMSON_FUNGUS, Blocks.WARPED_FUNGUS,
+                Blocks.CRIMSON_FUNGUS, Blocks.WARPED_FUNGUS, Blocks.WARPED_ROOTS,
+                NEBlocks.FUNGAL_ROOTS.get(), NEBlocks.FUNGAL_SPROUTS.get(), NEBlocks.NETHERSHROOOM.get(),
+                NEBlocks.VERDANT_ROOTS.get(), NEBlocks.VERDANT_SPROUTS.get(), NEBlocks.BROWN_NETHERSHROOOM.get(),
+                Blocks.CRIMSON_ROOTS, Blocks.NETHER_SPROUTS,
+                NEBlocks.EVOL_FUNGUS.get(), NEBlocks.EVOL_NYLIUM.get(),
                 Blocks.WEEPING_VINES, Blocks.WEEPING_VINES_PLANT,
                 Blocks.TWISTING_VINES, Blocks.TWISTING_VINES_PLANT);
 

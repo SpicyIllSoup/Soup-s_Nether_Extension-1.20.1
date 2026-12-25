@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:nether_forest_vegetation",
+  "config": {
+    "spread_width": 3,
+    "spread_height": 1,
+    "state_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        { "weight": 35, "data": { "Name": "nether_extension:fungal_roots" } },
+        { "weight": 25, "data": { "Name": "nether_extension:fungal_sprouts" } },
+        { "weight": 20, "data": { "Name": "nether_extension:nethershroom" } },
+        { "weight": 20, "data": { "Name": "nether_extension:brown_nethershroom" } }
+      ]
+    }
+  }
+}

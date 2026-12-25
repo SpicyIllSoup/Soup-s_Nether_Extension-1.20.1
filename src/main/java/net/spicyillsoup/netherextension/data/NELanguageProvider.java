@@ -2,7 +2,6 @@ package net.spicyillsoup.netherextension.data;
 
 import com.teamabnormals.blueprint.core.data.client.BlueprintLanguageProvider;
 import net.minecraft.data.PackOutput;
-import net.minecraftforge.common.data.LanguageProvider;
 import net.spicyillsoup.netherextension.block.NEBlocks;
 import net.spicyillsoup.netherextension.item.NEItems;
 
@@ -60,8 +59,22 @@ public class NELanguageProvider extends BlueprintLanguageProvider {
                 NEBlocks.CHISELED_GLOWSTONE.get(),
                 NEBlocks.POLISHED_GLOWSTONE.get(),
                 NEBlocks.CHISELED_POLISHED_GLOWSTONE.get(),
-                NEBlocks.UMBRAL_WART_BLOCK.get(),
-                NEBlocks.UMBRAL_NYLIUM.get(),
+                NEBlocks.EVOL_WART_BLOCK.get(),
+                NEBlocks.INDIGO_SHROOMLIGHT.get(),
+                NEBlocks.EVOL_NYLIUM.get(),
+                NEBlocks.EVOL_STEM.get(),
+                NEBlocks.EVOL_HYPHAE.get(),
+                NEBlocks.STRIPPED_EVOL_STEM.get(),
+                NEBlocks.STRIPPED_EVOL_HYPHAE.get(),
+                NEBlocks.EVOL_PLANKS.get(),
+                NEBlocks.EVOL_STAIRS.get(),
+                NEBlocks.EVOL_SLAB.get(),
+                NEBlocks.EVOL_FENCE.get(),
+                NEBlocks.EVOL_FENCE_GATE.get(),
+                NEBlocks.EVOL_PRESSURE_PLATE.get(),
+                NEBlocks.EVOL_DOOR.get(),
+                NEBlocks.EVOL_TRAPDOOR.get(),
+                NEBlocks.EVOL_BUTTON.get(),
                 NEBlocks.ELDER_NYLIUM.get(),
                 NEBlocks.TWISTED_SHROOMLIGHT.get(),
                 NEBlocks.TWISTED_SHROOMFRUIT_CRATE.get(),
@@ -71,6 +84,9 @@ public class NELanguageProvider extends BlueprintLanguageProvider {
                 NEBlocks.SHROOMSTEM.get(),
                 NEBlocks.TWISTED_SHROOMLAMP.get(),
                 NEBlocks.TWISTED_SHROOMSTEM.get(),
+                NEBlocks.SOUL_ROOTS.get(),
+                NEBlocks.SOUL_SPROUTS.get(),
+                NEBlocks.NETHERRACK_SPROUTS.get(),
                 NEBlocks.IGNITE_ORE.get(),
                 NEBlocks.RAW_IGNITE.get(),
                 NEBlocks.IGNITE_BLOCK.get(),
@@ -137,6 +153,7 @@ public class NELanguageProvider extends BlueprintLanguageProvider {
                 NEItems.PYRITE_INGOT.get(),
                 NEItems.PYRITE_NUGGET.get(),
                 NEItems.DIAMOND_PYRITE_UPGRADE_SMITHING_TEMPLATE.get(),
+                NEItems.NETHER_REED.get(),
                 NEItems.NETHER_RUBY.get(),
                 NEItems.RUBY_SWORD.get(),
                 NEItems.RUBY_PICKAXE.get(),

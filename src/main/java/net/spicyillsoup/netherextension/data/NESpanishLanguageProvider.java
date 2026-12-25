@@ -40,8 +40,9 @@ public class NESpanishLanguageProvider extends LanguageProvider {
         addBlock(NEBlocks.CHISELED_GLOWSTONE, "Piedra luminosa grabada");
         addBlock(NEBlocks.POLISHED_GLOWSTONE, "Piedra luminosa pulida");
         addBlock(NEBlocks.CHISELED_POLISHED_GLOWSTONE, "Piedra luminosa pulida grabada");
-        addBlock(NEBlocks.UMBRAL_WART_BLOCK, "Bloque de verrugas de umbral");
-        addBlock(NEBlocks.UMBRAL_NYLIUM, "Nilio umbral");
+        addBlock(NEBlocks.EVOL_WART_BLOCK, "Bloque de verrugas evolutivas");
+        addBlock(NEBlocks.EVOL_NYLIUM, "Nilio evolutivo");
+        addBlock(NEBlocks.EVOL_FUNGUS, "Hongo evolutivo");
         addBlock(NEBlocks.TWISTED_SHROOMLIGHT, "Hongo luminoso distorsionado");
         addBlock(NEBlocks.TWISTED_SHROOMFRUIT_CRATE, "Caja de frutongo distorsionado");
         addBlock(NEBlocks.HOLLOW_TWISTED_SHROOMLIGHT, "Hongo luminoso distorsionado hueco");

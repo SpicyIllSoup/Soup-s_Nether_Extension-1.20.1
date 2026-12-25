@@ -17,6 +17,8 @@ public class NEFeatures {
             FEATURES.register("shroomstems", () -> new ShroomstemFeature(NoneFeatureConfiguration.CODEC));
     public static final RegistryObject<Feature<HugeFungusConfiguration>> HUGE_FUNGUS =
             FEATURES.register("huge_fungus", () -> new SoupHugeFungusFeature(HugeFungusConfiguration.CODEC));
+    public static final RegistryObject<Feature<HugeFungusConfiguration>> INVERTED_HUGE_FUNGUS =
+            FEATURES.register("inverted_huge_fungus", () -> new InvertedHugeFungusFeature(HugeFungusConfiguration.CODEC));
 
     public static void register(IEventBus eventBus) {
         FEATURES.register(eventBus);

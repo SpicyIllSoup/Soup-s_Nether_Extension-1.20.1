@@ -140,8 +140,37 @@ public class CreativeTab {
                         output.accept(NEBlocks.BLACKSTONE_FUMAROLE.get());
                         output.accept(NEBlocks.NETHERRACK_FUMAROLE.get());
 
-                        output.accept(NEBlocks.UMBRAL_WART_BLOCK.get());
-                        output.accept(NEBlocks.UMBRAL_NYLIUM.get());
+                        output.accept(NEBlocks.SOUL_MAGMA.get());
+
+                        output.accept(NEBlocks.SOUL_ROOTS.get());
+                        output.accept(NEBlocks.SOUL_SPROUTS.get());
+                        output.accept(NEBlocks.SOUL_FERN.get());
+                        output.accept(NEBlocks.NETHERRACK_SPROUTS.get());
+
+                        output.accept(NEItems.NETHER_REED.get());
+
+                        output.accept(NEBlocks.EVOL_FUNGUS.get());
+                        output.accept(NEBlocks.EVOL_WART_BLOCK.get());
+                        output.accept(NEBlocks.INDIGO_SHROOMLIGHT.get());
+                        output.accept(NEBlocks.INDIGO_SHROOMSTEM.get());
+                        output.accept(NEItems.INDIGO_SHROOMFRUIT.get());
+                        output.accept(NEItems.INDIGO_SHROOMJUICE.get());
+                        output.accept(NEBlocks.EVOL_STEM.get());
+                        output.accept(NEBlocks.EVOL_HYPHAE.get());
+                        output.accept(NEBlocks.STRIPPED_EVOL_STEM.get());
+                        output.accept(NEBlocks.STRIPPED_EVOL_HYPHAE.get());
+                        output.accept(NEBlocks.EVOL_PLANKS.get());
+                        output.accept(NEBlocks.EVOL_STAIRS.get());
+                        output.accept(NEBlocks.EVOL_SLAB.get());
+                        output.accept(NEBlocks.EVOL_FENCE.get());
+                        output.accept(NEBlocks.EVOL_FENCE_GATE.get());
+                        output.accept(NEBlocks.EVOL_DOOR.get());
+                        output.accept(NEBlocks.EVOL_TRAPDOOR.get());
+                        output.accept(NEBlocks.EVOL_PRESSURE_PLATE.get());
+                        output.accept(NEBlocks.EVOL_BUTTON.get());
+                        //output.accept(NEBlocks.EVOL_SIGN.getFirst().get().asItem());
+                        //output.accept(NEBlocks.EVOL_HANGING_SIGN.getFirst().get().asItem());
+                        output.accept(NEBlocks.EVOL_NYLIUM.get());
 
                         output.accept(NEBlocks.COBALT_OBSIDIAN.get());
                         //output.accept(NEBlocks.COBALT_NYLIUM.get());
@@ -150,11 +179,20 @@ public class CreativeTab {
                         //output.accept(NEBlocks.GLISTERING_NYLIUM.get());
                         //output.accept(NEBlocks.GLISTERING_WART.get());
 
-                        //output.accept(NEBlocks.VERDANT_NYLIUM.get());
+                        output.accept(NEBlocks.VERDANT_NYLIUM.get());
+                        output.accept(NEBlocks.VERDANT_ROOTS.get());
+                        output.accept(NEBlocks.VERDANT_SPROUTS.get());
 
                         //output.accept(NEBlocks.WITHERED_NYLIUM.get());
 
                         output.accept(NEBlocks.ELDER_NYLIUM.get());
+                        output.accept(NEBlocks.FUNGAL_ROOTS.get());
+                        output.accept(NEBlocks.FUNGAL_SPROUTS.get());
+                        output.accept(NEBlocks.HANGING_MYCELIUM.get());
+                        output.accept(NEBlocks.LONG_HANGING_MYCELIUM.get());
+                        output.accept(NEBlocks.BULBOUS_HANGING_MYCELIUM.get());
+                        output.accept(NEBlocks.NETHERSHROOOM.get());
+                        output.accept(NEBlocks.BROWN_NETHERSHROOOM.get());
                         output.accept(NEBlocks.LIVELY_NETHERRACK.get());
                         output.accept(NEBlocks.LIVELY_QUARTZ_ORE.get());
                         output.accept(NEBlocks.LIVELY_GOLD_ORE.get());

@@ -15,4 +15,8 @@ public class NEFoods {
             .saturationMod(0.1F).fast().build();
     public static final FoodProperties TWISTED_SHROOMJUICE = new FoodProperties.Builder().nutrition(4)
             .saturationMod(0.2F).alwaysEat().fast().build();
+    public static final FoodProperties INDIGO_SHROOMFRUIT = new FoodProperties.Builder().nutrition(2)
+            .saturationMod(0.1F).fast().build();
+    public static final FoodProperties INDIGO_SHROOMJUICE = new FoodProperties.Builder().nutrition(4)
+            .saturationMod(0.2F).alwaysEat().fast().build();
 }

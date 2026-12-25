@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:soul_sand_valley"
+  ],
+  "features": [
+    "nether_extension:soul_roots",
+    "nether_extension:soul_sprouts",
+    "nether_extension:soul_fern",
+    "nether_extension:ore_soul_magma"
+  ],
+  "step": "vegetal_decoration"
+}

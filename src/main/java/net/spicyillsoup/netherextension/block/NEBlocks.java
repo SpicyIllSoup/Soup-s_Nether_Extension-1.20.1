@@ -30,6 +30,9 @@ import net.spicyillsoup.netherextension.block.heat.HeatedBarsBlock;
 import net.spicyillsoup.netherextension.block.heat.HeatedBlock;
 import net.spicyillsoup.netherextension.client.WorldChestItemRenderer;
 import net.spicyillsoup.netherextension.item.NEItems;
+import net.spicyillsoup.netherextension.worldgen.EvolFungusGrower;
+
+import java.util.List;
 
 public class NEBlocks
 {
@@ -112,11 +115,6 @@ public class NEBlocks
     public static final RegistryObject<Block> CHISELED_POLISHED_GLOWSTONE = HELPER.createBlock("chiseled_polished_glowstone",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.GLOWSTONE)));
 
-    public static final RegistryObject<Block> UMBRAL_WART_BLOCK = HELPER.createBlock("umbral_wart_block",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.WARPED_WART_BLOCK)));
-    public static final RegistryObject<Block> UMBRAL_NYLIUM = HELPER.createBlock("umbral_nylium",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
-
     public static final RegistryObject<Block> TWISTED_SHROOMLIGHT = HELPER.createBlock("twisted_shroomlight",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.SHROOMLIGHT).lightLevel(state -> 7)));
     public static final RegistryObject<Block> HOLLOW_TWISTED_SHROOMLIGHT = HELPER.createBlock("hollow_twisted_shroomlight",
@@ -127,11 +125,11 @@ public class NEBlocks
     public static final RegistryObject<Block> SHROOMFRUIT_CRATE = HELPER.createBlock("shroomfruit_crate",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRIMSON_PLANKS).lightLevel(state -> 5)));
     public static final RegistryObject<Block> SHROOMSTEM = HELPER.createBlock("shroomstem",
-            () -> new HangingRootsBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).lightLevel(state -> 15)));
+            () -> new ShroomstemBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).lightLevel(state -> 15)));
     public static final RegistryObject<Block> TWISTED_SHROOMFRUIT_CRATE = HELPER.createBlock("twisted_shroomfruit_crate",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.WARPED_PLANKS).lightLevel(state -> 5)));
     public static final RegistryObject<Block> TWISTED_SHROOMSTEM = HELPER.createBlock("twisted_shroomstem",
-            () -> new HangingRootsBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).lightLevel(state -> 7)));
+            () -> new ShroomstemBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).lightLevel(state -> 7)));
 
     public static final RegistryObject<Block> SHROOMLAMP = HELPER.createBlock("shroomlamp",
             () -> new RedstoneLampBlock(BlockBehaviour.Properties.copy(Blocks.REDSTONE_LAMP)));
@@ -175,6 +173,9 @@ public class NEBlocks
     private static BlockBehaviour.Properties charred(Block netherBase) {
         return BlockBehaviour.Properties.copy(netherBase).mapColor(MapColor.WOOD).sound(SoundType.WOOD);
     }
+    private static BlockBehaviour.Properties evol(Block netherBase) {
+        return BlockBehaviour.Properties.copy(netherBase).mapColor(MapColor.WOOD).sound(SoundType.NETHER_WOOD);
+    }
     private static Item.Properties fireproof() {
         return new Item.Properties().fireResistant();
     }
@@ -202,13 +203,62 @@ public class NEBlocks
     public static final RegistryObject<Block> CHARRED_TRAPDOOR = HELPER.createBlock("charred_trapdoor",
             () -> new TrapDoorBlock(charred(Blocks.CRIMSON_TRAPDOOR), BlockSetType.OAK), fireproof());
 
+    public static final RegistryObject<Block> EVOL_WART_BLOCK = HELPER.createBlock("evol_wart_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.WARPED_WART_BLOCK)));
+    public static final RegistryObject<Block> EVOL_NYLIUM = HELPER.createBlock("evol_nylium",
+            () -> new EvolNyliumBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
+
+    public static final RegistryObject<Block> INDIGO_SHROOMLIGHT = HELPER.createBlock("indigo_shroomlight",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.SHROOMLIGHT)));
+    public static final RegistryObject<Block> INDIGO_SHROOMSTEM = HELPER.createBlock("indigo_shroomstem",
+            () -> new ShroomstemBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).lightLevel(state -> 7)));
+
+    public static final RegistryObject<Block> EVOL_STEM = HELPER.createBlock("evol_stem",
+            () -> new RotatedPillarBlock(evol(Blocks.CRIMSON_STEM)), fireproof());
+    public static final RegistryObject<Block> EVOL_HYPHAE = HELPER.createBlock("evol_hyphae",
+            () -> new RotatedPillarBlock(evol(Blocks.CRIMSON_HYPHAE)), fireproof());
+    public static final RegistryObject<Block> STRIPPED_EVOL_STEM = HELPER.createBlock("stripped_evol_stem",
+            () -> new RotatedPillarBlock(evol(Blocks.STRIPPED_CRIMSON_STEM)), fireproof());
+    public static final RegistryObject<Block> STRIPPED_EVOL_HYPHAE = HELPER.createBlock("stripped_evol_hyphae",
+            () -> new RotatedPillarBlock(evol(Blocks.STRIPPED_CRIMSON_HYPHAE)), fireproof());
+
+    public static final RegistryObject<Block> EVOL_PLANKS = HELPER.createBlock("evol_planks",
+            () -> new Block(evol(Blocks.CRIMSON_PLANKS)), fireproof());
+    public static final RegistryObject<Block> EVOL_STAIRS = HELPER.createBlock("evol_stairs",
+            () -> new StairBlock(() -> NEBlocks.EVOL_PLANKS.get().defaultBlockState(),
+                    evol(Blocks.CRIMSON_STAIRS)), fireproof());
+    public static final RegistryObject<Block> EVOL_SLAB = HELPER.createBlock("evol_slab",
+            () -> new SlabBlock(evol(Blocks.CRIMSON_SLAB)), fireproof());
+    public static final RegistryObject<Block> EVOL_FENCE = HELPER.createBlock("evol_fence",
+            () -> new FenceBlock(evol(Blocks.CRIMSON_FENCE)), fireproof());
+    public static final RegistryObject<Block> EVOL_FENCE_GATE = HELPER.createBlock("evol_fence_gate",
+            () -> new FenceGateBlock(evol(Blocks.CRIMSON_FENCE_GATE),
+                    SoundEvents.FENCE_GATE_OPEN, SoundEvents.FENCE_GATE_CLOSE), fireproof());
+    public static final RegistryObject<Block> EVOL_PRESSURE_PLATE = HELPER.createBlock("evol_pressure_plate",
+            () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING,
+                    evol(Blocks.CRIMSON_PRESSURE_PLATE), BlockSetType.CRIMSON), fireproof());
+    public static final RegistryObject<Block> EVOL_BUTTON = HELPER.createBlock("evol_button",
+            () -> new ButtonBlock(evol(Blocks.CRIMSON_BUTTON), BlockSetType.CRIMSON, 10, true), fireproof());
+    public static final RegistryObject<Block> EVOL_DOOR = HELPER.createBlockWithItem("evol_door",
+            () -> new DoorBlock(evol(Blocks.CRIMSON_DOOR), BlockSetType.CRIMSON),
+            () -> new DoubleHighBlockItem(NEBlocks.EVOL_DOOR.get(), fireproof()));
+    public static final RegistryObject<Block> EVOL_TRAPDOOR = HELPER.createBlock("evol_trapdoor",
+            () -> new TrapDoorBlock(evol(Blocks.CRIMSON_TRAPDOOR), BlockSetType.CRIMSON), fireproof());
+
     public static final WoodType CHARRED = WoodType.register(
             new WoodType(new ResourceLocation(NetherExtension.MOD_ID, "charred").toString(), BlockSetType.OAK));
+    public static final WoodType EVOL = WoodType.register(
+            new WoodType(new ResourceLocation(NetherExtension.MOD_ID, "evol").toString(), BlockSetType.CRIMSON));
 
     public static final Pair<RegistryObject<BlueprintStandingSignBlock>, RegistryObject<BlueprintWallSignBlock>> CHARRED_SIGN =
             HELPER.createSignBlock("charred", CHARRED, BlockBehaviour.Properties.copy(Blocks.OAK_SIGN));
     public static final Pair<RegistryObject<BlueprintCeilingHangingSignBlock>, RegistryObject<BlueprintWallHangingSignBlock>> CHARRED_HANGING_SIGN =
             HELPER.createHangingSignBlock("charred", CHARRED, charred(Blocks.CRIMSON_HANGING_SIGN));
+
+    public static final Pair<RegistryObject<BlueprintStandingSignBlock>, RegistryObject<BlueprintWallSignBlock>> EVOL_SIGN =
+            HELPER.createSignBlock("evol", EVOL, BlockBehaviour.Properties.copy(Blocks.OAK_SIGN));
+    public static final Pair<RegistryObject<BlueprintCeilingHangingSignBlock>, RegistryObject<BlueprintWallHangingSignBlock>> EVOL_HANGING_SIGN =
+            HELPER.createHangingSignBlock("evol", EVOL, charred(Blocks.CRIMSON_HANGING_SIGN));
 
     public static final RegistryObject<Block> WITHER_BONE_BLOCK = HELPER.createBlock("wither_bone_block",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.BONE_BLOCK)));
@@ -264,7 +314,7 @@ public class NEBlocks
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHERRACK).sound(SoundType.SLIME_BLOCK)));
 
     public static final RegistryObject<Block> ELDER_NYLIUM = HELPER.createBlock("elder_nylium",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
+            () -> new NENyliumBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM), List.of(NENyliumBlock.Growth.of("elder_forest_vegetation_bonemeal", 1))));
 
     public static final RegistryObject<Block> GLISTERING_NYLIUM = HELPER.createBlock("glistering_nylium",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
@@ -309,10 +359,10 @@ public class NEBlocks
             () -> new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_BRICKS), SoundEvents.FENCE_GATE_OPEN, SoundEvents.FENCE_GATE_CLOSE));
 
     public static final RegistryObject<Block> VERDANT_NYLIUM = HELPER.createBlock("verdant_nylium",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
+            () -> new NENyliumBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM), List.of(NENyliumBlock.Growth.of("bonegrowth_vegetation_bonemeal", 1))));
 
     public static final RegistryObject<Block> WITHERED_NYLIUM = HELPER.createBlock("withered_nylium",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
+            () -> new NyliumBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_NYLIUM)));
 
     public static final RegistryObject<Block> NETHER_RUBY_ORE = HELPER.createBlock("nether_ruby_ore",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHER_QUARTZ_ORE)));
@@ -322,33 +372,70 @@ public class NEBlocks
     public static final RegistryObject<Block> PYRITE_ORE = HELPER.createBlock("pyrite_ore",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHER_QUARTZ_ORE)));
     public static final RegistryObject<Block> PYRITE_BLOCK = HELPER.createBlock("pyrite_block",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_STAIRS = HELPER.createBlock("pyrite_stairs",
             () -> new StairBlock(()-> NEBlocks.PYRITE_BLOCK.get().defaultBlockState(),
-                    BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+                    BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_SLAB = HELPER.createBlock("pyrite_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_BRICKS = HELPER.createBlock("pyrite_bricks",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.NETHER_BRICKS)));
     public static final RegistryObject<Block> PYRITE_BRICK_PILLAR = HELPER.createBlock("pyrite_brick_pillar",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_BRICKS)));
     public static final RegistryObject<Block> PYRITE_TILES = HELPER.createBlock("pyrite_tiles",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_LANTERN = HELPER.createBlock("pyrite_lantern",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).lightLevel(state -> 15)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK).lightLevel(state -> 15)));
     public static final RegistryObject<Block> PYRITE_ROOFING = HELPER.createBlock("pyrite_roofing",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_ROOFING_STAIRS = HELPER.createBlock("pyrite_roofing_stairs",
             () -> new StairBlock(()-> NEBlocks.PYRITE_ROOFING.get().defaultBlockState(),
-                    BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+                    BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_ROOFING_SLAB = HELPER.createBlock("pyrite_roofing_slab",
-            () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> PYRITE_SLABS = HELPER.createBlock("pyrite_slabs",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> CHISELED_PYRITE = HELPER.createBlock("chiseled_pyrite",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
     public static final RegistryObject<Block> CARVED_PYRITE = HELPER.createBlock("carved_pyrite",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.COPPER_BLOCK)));
+
+    public static final RegistryObject<Block> SOUL_MAGMA = HELPER.createBlock("soul_magma",
+            () -> new MagmaBlock(BlockBehaviour.Properties.copy(Blocks.MAGMA_BLOCK).sound(SoundType.SOUL_SOIL).lightLevel(state -> 0)));
+
+    public static final RegistryObject<Block> SOUL_ROOTS = HELPER.createBlock("soul_roots",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_ROOTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> SOUL_SPROUTS = HELPER.createBlock("soul_sprouts",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_SPROUTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> SOUL_FERN = HELPER.createBlock("soul_fern",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_SPROUTS).noOcclusion().noCollission().lightLevel(state -> 5)));
+    public static final RegistryObject<Block> NETHERRACK_SPROUTS = HELPER.createBlock("netherrack_sprouts",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_SPROUTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> FUNGAL_ROOTS = HELPER.createBlock("fungal_roots",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_SPROUTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> FUNGAL_SPROUTS = HELPER.createBlock("fungal_sprouts",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.NETHER_SPROUTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> NETHERSHROOOM = HELPER.createBlock("nethershroom",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_FUNGUS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> BROWN_NETHERSHROOOM = HELPER.createBlock("brown_nethershroom",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.CRIMSON_FUNGUS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> VERDANT_ROOTS = HELPER.createBlock("verdant_roots",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_ROOTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> VERDANT_SPROUTS = HELPER.createBlock("verdant_sprouts",
+            () -> new NetherGrowthsBlock(BlockBehaviour.Properties.copy(Blocks.WARPED_ROOTS).noOcclusion().noCollission()));
+
+    public static final RegistryObject<Block> HANGING_MYCELIUM = HELPER.createBlock("hanging_mycelium",
+            () -> new HangingMycelliumBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> LONG_HANGING_MYCELIUM = HELPER.createBlock("long_hanging_mycelium",
+            () -> new HangingMycelliumBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).noOcclusion().noCollission()));
+    public static final RegistryObject<Block> BULBOUS_HANGING_MYCELIUM = HELPER.createBlock("bulbous_hanging_mycelium",
+            () -> new HangingMycelliumBlock(BlockBehaviour.Properties.copy(Blocks.HANGING_ROOTS).noOcclusion().noCollission().lightLevel(state -> 10)));
+
+    public static final RegistryObject<Block> NETHER_REED_BLOCK = HELPER.createBlock("nether_reed_block",
+            () -> new NetherReedBlock(BlockBehaviour.Properties.copy(Blocks.BAMBOO).randomTicks().noOcclusion(), 6));
+
+    public static final RegistryObject<Block> EVOL_FUNGUS = HELPER.createBlock("evol_fungus",
+            () -> new EvolFungusBlock(new EvolFungusGrower(), BlockBehaviour.Properties.copy(Blocks.CRIMSON_FUNGUS)));
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);

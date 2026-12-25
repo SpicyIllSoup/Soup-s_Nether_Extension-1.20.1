@@ -5,14 +5,21 @@ import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.BambooLeaves;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.spicyillsoup.netherextension.NetherExtension;
 import net.spicyillsoup.netherextension.block.NEBlocks;
+import net.spicyillsoup.netherextension.block.custom.EvolFungusBlock;
+import net.spicyillsoup.netherextension.block.custom.EvolNyliumBlock;
 import net.spicyillsoup.netherextension.block.custom.HangingWartBlock;
 
 import java.util.List;
@@ -41,7 +48,7 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
                 NEBlocks.CHISELED_GLOWSTONE,
                 NEBlocks.POLISHED_GLOWSTONE,
                 NEBlocks.CHISELED_POLISHED_GLOWSTONE,
-                NEBlocks.UMBRAL_WART_BLOCK,
+                NEBlocks.EVOL_WART_BLOCK,
                 NEBlocks.TWISTED_SHROOMLIGHT,
                 NEBlocks.HOLLOW_TWISTED_SHROOMLIGHT,
                 NEBlocks.HOLLOW_SHROOMLIGHT,
@@ -56,6 +63,8 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
                 NEBlocks.HEATED_CHISELED_IGNITE_TILES,
                 NEBlocks.GLOWING_OBSIDIAN,
                 NEBlocks.CHARRED_PLANKS,
+                NEBlocks.EVOL_PLANKS,
+                NEBlocks.INDIGO_SHROOMLIGHT,
                 NEBlocks.COBALT_OBSIDIAN,
                 NEBlocks.COBALT_WART,
                 NEBlocks.GLISTERING_WART,
@@ -94,6 +103,12 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
         signBlocks(NEBlocks.CHARRED_PLANKS, NEBlocks.CHARRED_SIGN);
         // Cartel colgante: las partículas salen del tronco descortezado
         //hangingSignBlocks(NEBlocks.CHARRED_STRIPPED_CHERRY_LOG, NEBlocks.CHARRED_HANGING_SIGN);
+
+        models().withExistingParent("soul_magma", modLoc("block/emissive_cube"))
+                .texture("base", modLoc("block/soul_magma"))
+                .texture("glow", modLoc("block/soul_magma_glow"))
+                .texture("particle", modLoc("block/soul_magma"));
+        simpleBlockWithItem(NEBlocks.SOUL_MAGMA.get(), models().getExistingFile(modLoc("block/soul_magma")));
 
         bars(NEBlocks.IGNITE_BARS);
         bars(NEBlocks.HEATED_IGNITE_BARS);
@@ -142,11 +157,35 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
         buttonBlock(((ButtonBlock) NEBlocks.CHARRED_BUTTON.get()), blockTexture(NEBlocks.CHARRED_PLANKS.get()));
         pressurePlate(NEBlocks.CHARRED_PRESSURE_PLATE, blockTexture(NEBlocks.CHARRED_PLANKS.get()));
 
+        logBlock(((RotatedPillarBlock) NEBlocks.EVOL_STEM.get()));
+        axisBlock(((RotatedPillarBlock) NEBlocks.EVOL_HYPHAE.get()), blockTexture(NEBlocks.EVOL_STEM.get()), blockTexture(NEBlocks.EVOL_STEM.get()));
+        axisBlock(((RotatedPillarBlock) NEBlocks.STRIPPED_EVOL_STEM.get()), blockTexture(NEBlocks.STRIPPED_EVOL_STEM.get()),
+                modLoc("block/stripped_evol_stem_top"));
+        axisBlock(((RotatedPillarBlock) NEBlocks.STRIPPED_EVOL_HYPHAE.get()), blockTexture(NEBlocks.STRIPPED_EVOL_STEM.get()), blockTexture(NEBlocks.STRIPPED_EVOL_STEM.get()));
+
+        logItem(NEBlocks.EVOL_STEM);
+        logItem(NEBlocks.EVOL_HYPHAE);
+        logItem(NEBlocks.STRIPPED_EVOL_STEM);
+        logItem(NEBlocks.STRIPPED_EVOL_HYPHAE);
+
+        stairs(NEBlocks.EVOL_STAIRS, blockTexture(NEBlocks.EVOL_PLANKS.get()));
+        slab(NEBlocks.EVOL_SLAB, NEBlocks.EVOL_PLANKS, blockTexture(NEBlocks.EVOL_PLANKS.get()));
+        fenceBlock(((FenceBlock) NEBlocks.EVOL_FENCE.get()), blockTexture(NEBlocks.EVOL_PLANKS.get()));
+        fenceGate(NEBlocks.EVOL_FENCE_GATE, blockTexture(NEBlocks.EVOL_PLANKS.get()));
+        buttonBlock(((ButtonBlock) NEBlocks.EVOL_BUTTON.get()), blockTexture(NEBlocks.EVOL_PLANKS.get()));
+        pressurePlate(NEBlocks.EVOL_PRESSURE_PLATE, blockTexture(NEBlocks.EVOL_PLANKS.get()));
+
         doorBlockWithRenderType((DoorBlock) NEBlocks.CHARRED_DOOR.get(),
                 modLoc("block/charred_door_bottom"), modLoc("block/charred_door_top"), mcLoc("cutout"));
         trapdoorBlockWithRenderType((TrapDoorBlock) NEBlocks.CHARRED_TRAPDOOR.get(),
                 modLoc("block/charred_trapdoor"), true, mcLoc("cutout"));
         simpleBlockItem(NEBlocks.CHARRED_TRAPDOOR.get(), unchecked(modLoc("block/charred_trapdoor_bottom")));
+
+        doorBlockWithRenderType((DoorBlock) NEBlocks.EVOL_DOOR.get(),
+                modLoc("block/evol_door_bottom"), modLoc("block/evol_door_top"), mcLoc("cutout"));
+        trapdoorBlockWithRenderType((TrapDoorBlock) NEBlocks.EVOL_TRAPDOOR.get(),
+                modLoc("block/evol_trapdoor"), true, mcLoc("cutout"));
+        simpleBlockItem(NEBlocks.EVOL_TRAPDOOR.get(), unchecked(modLoc("block/evol_trapdoor_bottom")));
 
         fumarole(NEBlocks.NETHERRACK_FUMAROLE,
                 mcLoc("block/netherrack"),
@@ -171,11 +210,28 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
         simpleBlockWithItem(NEBlocks.CHISELED_PYRITE.get(),
                 models().cubeColumn("chiseled_pyrite", modLoc("block/chiseled_pyrite"), modLoc("block/chiseled_pyrite_top")));
 
-        simpleBlockWithItem(NEBlocks.UMBRAL_NYLIUM.get(),
-                models().cubeBottomTop("umbral_nylium",
-                        modLoc("block/umbral_nylium_side"),
-                        mcLoc("block/netherrack"),
-                        modLoc("block/umbral_nylium")));
+        ModelFile floorModel = models().cubeBottomTop(
+                "evol_nylium",
+                modLoc("block/evol_nylium_side"),
+                mcLoc("block/netherrack"),
+                modLoc("block/evol_nylium"));
+        ModelFile ceilingModel = models().cubeBottomTop(
+                "evol_nylium_ceiling",
+                modLoc("block/evol_nylium_ceiling_side"),
+                modLoc("block/evol_nylium"),
+                mcLoc("block/netherrack"));
+
+        getVariantBuilder(NEBlocks.EVOL_NYLIUM.get()).forAllStates(state -> {
+            boolean ceiling = state.getValue(EvolNyliumBlock.CEILING);
+            return ConfiguredModel.builder()
+                    .modelFile(ceiling ? ceilingModel : floorModel)
+                    .build();
+        });
+        itemModels().withExistingParent("evol_fungus", mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/evol_fungus"));
+
+        simpleBlockItem(NEBlocks.EVOL_NYLIUM.get(), floorModel);
+
         simpleBlockWithItem(NEBlocks.COBALT_NYLIUM.get(),
                 models().cubeBottomTop("cobalt_nylium",
                         modLoc("block/cobalt_nylium_side"),
@@ -223,6 +279,10 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
 
         shroomstem(NEBlocks.SHROOMSTEM);
         shroomstem(NEBlocks.TWISTED_SHROOMSTEM);
+        shroomstem(NEBlocks.INDIGO_SHROOMSTEM);
+        shroomstem(NEBlocks.HANGING_MYCELIUM);
+        shroomstem(NEBlocks.LONG_HANGING_MYCELIUM);
+        shroomstem(NEBlocks.BULBOUS_HANGING_MYCELIUM);
 
         simpleBlock(NEBlocks.WORLD_CHEST.get(),
                 models().getBuilder("world_chest")
@@ -230,7 +290,39 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
                         .texture("particle", mcLoc("block/obsidian")));
 
         hangingWart(NEBlocks.WARPED_WART);
+
+        netherPlants(NEBlocks.SOUL_ROOTS);
+        netherPlants(NEBlocks.SOUL_SPROUTS);
+        netherPlants(NEBlocks.SOUL_FERN);
+        netherPlants(NEBlocks.NETHERRACK_SPROUTS);
+        netherPlants(NEBlocks.FUNGAL_SPROUTS);
+        netherPlants(NEBlocks.FUNGAL_ROOTS);
+        netherPlants(NEBlocks.NETHERSHROOOM);
+        netherPlants(NEBlocks.BROWN_NETHERSHROOOM);
+        netherPlants(NEBlocks.VERDANT_ROOTS);
+        netherPlants(NEBlocks.VERDANT_SPROUTS);
+
+        //sapling(NEBlocks.SHROOMPALM_FUNGUS);
+
+        ModelFile fungusModel = models().cross("evol_fungus", modLoc("block/evol_fungus")).renderType("cutout");
+        getVariantBuilder(NEBlocks.EVOL_FUNGUS.get()).forAllStates(state -> {
+            boolean ceiling = state.getValue(EvolFungusBlock.VERTICAL_DIR) == Direction.DOWN;
+            boolean rotate = state.getValue(EvolFungusBlock.ROTATE_CEILING_TEXTURE);
+            int xRot = (ceiling && rotate) ? 180 : 0;
+
+            return ConfiguredModel.builder()
+                    .modelFile(fungusModel)
+                    .rotationX(xRot)
+                    .build();
+        });
+
+        netherReed(NEBlocks.NETHER_REED_BLOCK.get());
     }
+    private void logItem(RegistryObject<Block> blockRegistryObject) {
+        simpleBlockItem(blockRegistryObject.get(), new ModelFile.UncheckedModelFile(NetherExtension.MOD_ID +
+                ":block/" + ForgeRegistries.BLOCKS.getKey(blockRegistryObject.get()).getPath()));
+    }
+
     private void stairs(RegistryObject<Block> block, ResourceLocation texture) {
         stairsBlock((StairBlock) block.get(), texture);
         simpleBlockItem(block.get(), unchecked(modLoc("block/" + block.getId().getPath())));
@@ -390,6 +482,14 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
         itemModels().withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
     }
 
+    private void netherPlants(RegistryObject<Block> block) {
+        String name = block.getId().getPath();
+        BlockModelBuilder model = models().cross(name, modLoc("block/" + name));
+        model.renderType("minecraft:cutout");
+        simpleBlock(block.get(), model);
+        itemModels().withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
+    }
+
     private void hangingWart(RegistryObject<Block> block) {
         ModelFile[] stages = new ModelFile[3];
         for (int i = 0; i < 3; i++) {
@@ -422,6 +522,57 @@ public class NEBlockStateProvider extends BlueprintBlockStateProvider {
             plane.end();
         }
         return model;
+    }
+
+    private void sapling(RegistryObject<Block> sapling) {
+        String name = sapling.getId().getPath();
+        BlockModelBuilder model = models().cross(name, modLoc("block/" + name));
+        model.renderType("minecraft:cutout");
+        simpleBlock(sapling.get(), model);
+        itemModels().withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
+    }
+
+    private void netherReed(Block block) {
+        ModelFile age0Model = models().withExistingParent("block/nether_reed_age0", mcLoc("block/bamboo1_age0"))
+                .texture("texture", modLoc("block/nether_reed_stalk"));
+
+        ModelFile age1Model = models().withExistingParent("block/nether_reed_age1", mcLoc("block/bamboo1_age1"))
+                .texture("texture", modLoc("block/nether_reed_stalk"));
+
+        ModelFile smallLeaves = models().withExistingParent("block/nether_reed_small_leaves", mcLoc("block/bamboo_small_leaves"))
+                .texture("texture", modLoc("block/nether_reed_small_leaves")).renderType("cutout");
+
+        ModelFile largeLeaves = models().withExistingParent("block/nether_reed_large_leaves", mcLoc("block/bamboo_large_leaves"))
+                .texture("texture", modLoc("block/nether_reed_large_leaves")).renderType("cutout");
+
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block);
+
+        // 1) Tallo según AGE (BlockStateProperties.AGE_1)
+        builder.part()
+                .modelFile(age0Model)
+                .addModel()
+                .condition(BlockStateProperties.AGE_1, 0)
+                .end();
+
+        builder.part()
+                .modelFile(age1Model)
+                .addModel()
+                .condition(BlockStateProperties.AGE_1, 1)
+                .end();
+
+        // 2) Hojas pequeñas según BAMBOO_LEAVES
+        builder.part()
+                .modelFile(smallLeaves)
+                .addModel()
+                .condition(BlockStateProperties.BAMBOO_LEAVES, BambooLeaves.SMALL)
+                .end();
+
+        // 3) Hojas grandes según BAMBOO_LEAVES
+        builder.part()
+                .modelFile(largeLeaves)
+                .addModel()
+                .condition(BlockStateProperties.BAMBOO_LEAVES, BambooLeaves.LARGE)
+                .end();
     }
 
     private static ModelFile unchecked(ResourceLocation location) {

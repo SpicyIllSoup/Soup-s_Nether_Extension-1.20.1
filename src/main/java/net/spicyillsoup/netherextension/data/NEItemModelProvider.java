@@ -56,6 +56,8 @@ public class NEItemModelProvider extends BlueprintItemModelProvider {
                 NEItems.SHROOMJUICE,
                 NEItems.TWISTED_SHROOMFRUIT,
                 NEItems.TWISTED_SHROOMJUICE,
+                NEItems.INDIGO_SHROOMFRUIT,
+                NEItems.INDIGO_SHROOMJUICE,
                 NEItems.GALLOPEDE_SHELL,
                 NEItems.HOGLIN_TUSK,
                 NEItems.WARPED_WART,
@@ -79,8 +81,10 @@ public class NEItemModelProvider extends BlueprintItemModelProvider {
         FenceItem(NEBlocks.WARPED_NETHER_BRICKS_FENCE, NEBlocks.WARPED_NETHER_BRICKS);
         FenceItem(NEBlocks.LIVELY_NETHER_BRICKS_FENCE, NEBlocks.LIVELY_NETHER_BRICKS);
         FenceItem(NEBlocks.CHARRED_FENCE, NEBlocks.CHARRED_PLANKS);
+        FenceItem(NEBlocks.EVOL_FENCE, NEBlocks.EVOL_PLANKS);
 
         ButtonItem(NEBlocks.CHARRED_BUTTON, NEBlocks.CHARRED_PLANKS);
+        ButtonItem(NEBlocks.EVOL_BUTTON, NEBlocks.EVOL_PLANKS);
 
         trimmedArmorItem(NEItems.GALLOPEDE_SHELL_HELMET);
         trimmedArmorItem(NEItems.RUBY_HELMET);
@@ -114,7 +118,12 @@ public class NEItemModelProvider extends BlueprintItemModelProvider {
         handheldItem(NEItems.DIAMOND_PYRITE_AXE);
         handheldItem(NEItems.DIAMOND_PYRITE_HOE);
 
+        handheldItem(NEItems.NETHER_REED);
+
         for (String name : List.of("charred_door")) {
+            withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name));
+        }
+        for (String name : List.of("evol_door")) {
             withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("item/" + name));
         }
 

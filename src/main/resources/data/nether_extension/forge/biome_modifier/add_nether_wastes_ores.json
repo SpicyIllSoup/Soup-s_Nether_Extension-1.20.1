@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:nether_wastes"
+  ],
+  "features": [
+    "nether_extension:boomstone_ore_large",
+    "nether_extension:boomstone_ore_small",
+    "nether_extension:ore_pyrite",
+    "nether_extension:ore_ignite",
+    "nether_extension:ore_ruby"
+  ],
+  "step": "underground_decoration"
+}

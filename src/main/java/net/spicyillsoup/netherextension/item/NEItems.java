@@ -9,10 +9,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.spicyillsoup.netherextension.NetherExtension;
 import net.spicyillsoup.netherextension.block.NEBlocks;
-import net.spicyillsoup.netherextension.item.custom.AshenArrowItem;
-import net.spicyillsoup.netherextension.item.custom.DrinkableItem;
-import net.spicyillsoup.netherextension.item.custom.StriderBucket;
-import net.spicyillsoup.netherextension.item.custom.WitherBoneMeal;
+import net.spicyillsoup.netherextension.block.custom.NetherReedBlock;
+import net.spicyillsoup.netherextension.item.custom.*;
 
 public class NEItems
 {
@@ -35,6 +33,8 @@ public class NEItems
             () -> new Item(new Item.Properties().food(NEFoods.SHROOMFRUIT)));
     public static final RegistryObject<Item> TWISTED_SHROOMFRUIT = ITEMS.register("twisted_shroomfruit",
             () -> new Item(new Item.Properties().food(NEFoods.TWISTED_SHROOMFRUIT)));
+    public static final RegistryObject<Item> INDIGO_SHROOMFRUIT = ITEMS.register("indigo_shroomfruit",
+            () -> new Item(new Item.Properties().food(NEFoods.INDIGO_SHROOMFRUIT)));
     public static final RegistryObject<Item> GALLOPEDE_SHELL = ITEMS.register("gallopede_shell",
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> HOGLIN_TUSK = ITEMS.register("hoglin_tusk",
@@ -57,6 +57,8 @@ public class NEItems
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> DIAMOND_PYRITE_UPGRADE_SMITHING_TEMPLATE = ITEMS.register("diamond_pyrite_upgrade_smithing_template",
             () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> NETHER_REED = ITEMS.register("nether_reed",
+            () -> new NetherReedItem((NetherReedBlock) NEBlocks.NETHER_REED_BLOCK.get(), new Item.Properties(), 6));
     public static final RegistryObject<Item> WITHER_BONE_MEAL = ITEMS.register("wither_bone_meal",
             () -> new WitherBoneMeal(new Item.Properties()));
     public static final RegistryObject<Item> ASHEN_ARROW = ITEMS.register("ashen_arrow",
@@ -65,6 +67,8 @@ public class NEItems
             () -> new DrinkableItem(new Item.Properties().food(NEFoods.SHROOMJUICE).stacksTo(16)));
     public static final RegistryObject<Item> TWISTED_SHROOMJUICE = ITEMS.register("twisted_shroomjuice",
             () -> new DrinkableItem(new Item.Properties().food(NEFoods.TWISTED_SHROOMJUICE).stacksTo(16)));
+    public static final RegistryObject<Item> INDIGO_SHROOMJUICE = ITEMS.register("indigo_shroomjuice",
+            () -> new DrinkableItem(new Item.Properties().food(NEFoods.INDIGO_SHROOMJUICE).stacksTo(16)));
     public static final RegistryObject<Item> GALLOPEDE_SHELL_HELMET = ITEMS.register("gallopede_shell_helmet",
             () -> new ArmorItem(NETiers.NEArmorMaterials.GALLOPEDE, ArmorItem.Type.HELMET, new Item.Properties()));
 

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:nether_forest_vegetation",
+  "config": {
+    "spread_width": 3,
+    "spread_height": 1,
+    "state_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        { "weight": 70, "data": { "Name": "nether_extension:verdant_roots" } },
+        { "weight": 30, "data": { "Name": "nether_extension:verdant_sprouts" } }
+      ]
+    }
+  }
+}
